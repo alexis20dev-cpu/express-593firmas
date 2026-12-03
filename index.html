@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Interactiva · Emisión Express 593 Firmas | Ing. Alexis Vega</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(14, 165, 233, 0); }
+    }
+    .bio-oval { animation: pulseRing 2.2s infinite; }
+    @keyframes scanLine {
+      0% { top: 12%; opacity: 0.9; }
+      50% { top: 85%; opacity: 1; }
+      100% { top: 12%; opacity: 0.9; }
+    }
+    .scan-bar { animation: scanLine 2.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Barra Superior de Demo Ejecutiva (Para Gerencia de 593 Firmas) -->
+  <div class="bg-slate-900 text-white px-4 py-2.5 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">DEMO INTERACTIVA</span>
+        <span class="text-slate-300">Propuesta Emisión Express 24/7 para <strong>593 Firmas</strong> · API FirmaSeguraEC + Deuna</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="switchMode('client')" id="modeClientBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-sky-500 text-white transition">
+          👤 Vista Cliente (Compra Express)
+        </button>
+        <button onclick="switchMode('admin')" id="modeAdminBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          📊 Panel Gerencia (Webhooks)
+        </button>
+        <a href="./dossier_pdf.html" target="_blank" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-sky-300 border border-sky-500/30 hover:bg-slate-700 transition">
+          📄 Resumen Ejecutivo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <div class="max-w-5xl w-full mx-auto my-6 px-4 flex-1">
+    <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-slate-50">
+
+      <!-- Header del Portal 593 Firmas -->
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+            593
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-lg tracking-tight text-slate-900">593<span class="text-sky-600">Firmas</span></span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Emisión Express 24/7</span>
+            </div>
+            <p class="text-xs text-slate-500">Certificación Digital Acreditada · Flujo Simplificado Automatizado</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> API FirmaSeguraEC Conectada
+          </span>
+        </div>
+      </header>
+
+      <!-- Stepper Interactivo del Cliente -->
+      <div id="clientStepper" class="bg-sky-50/70 border-b border-sky-100 px-6 py-3">
+        <div class="max-w-3xl mx-auto flex items-center justify-between text-xs font-semibold">
+          <button onclick="goToStep(1)" id="st-1" class="flex items-center gap-2 text-sky-700">
+            <span class="w-6 h-6 rounded-full bg-sky-600 text-white flex items-center justify-center">1</span>
+            <span class="hidden sm:inline">Vigencia y Flujo</span>
+          </button>
+          <div class="flex-1 h-0.5 mx-2 sm:mx-3 bg-sky-200"></div>
+          <button onclick="goToStep(2)" id="st-2" class="flex items-center gap-2 text-slate-400">
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">2</span>
+            <span class="hidden sm:inline">Datos Mínimos</span>
+          </button>
+          <div class="flex-1 h-0.5 mx-2 sm:mx-3 bg-sky-200"></div>
+          <button onclick="goToStep(3)" id="st-3" class="flex items-center gap-2 text-slate-400">
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">3</span>
+            <span class="hidden sm:inline">Pago QR Deuna</span>
+          </button>
+          <div class="flex-1 h-0.5 mx-2 sm:mx-3 bg-sky-200"></div>
+          <button onclick="goToStep(4)" id="st-4" class="flex items-center gap-2 text-slate-400">
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">4</span>
+            <span class="hidden sm:inline">Biometría y .P12</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overlay de Transición API (Simulación realista) -->
+      <div id="loadingOverlay" class="hidden p-12 text-center space-y-3 bg-white">
+        <div class="w-10 h-10 border-4 border-sky-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <div id="loadingTitle" class="text-sm font-bold text-slate-900">Conciliando pago Deuna...</div>
+        <div id="loadingSub" class="text-xs text-slate-500">Autenticando JWT y registrando solicitud en API FirmaSeguraEC</div>
+      </div>
+
+      <main id="mainContent" class="p-6 md:p-8">
+
+        <!-- ==================== PASO 1: VIGENCIA Y FLUJO ==================== -->
+        <section id="step-1" class="space-y-6">
+          <div class="text-center max-w-xl mx-auto">
+            <h1 class="text-xl font-bold text-slate-900">Solicite su Firma Electrónica en Minutos</h1>
+            <p class="text-xs text-slate-500 mt-1">Seleccione la vigencia de su certificado (.p12) y obténgalo al instante sin subir documentos</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
+            <div onclick="selectPlan(this, '7 Días', '$9.99')" class="plan-card cursor-pointer rounded-xl bg-white border border-slate-200 p-3.5 hover:border-sky-400 transition">
+              <div class="text-xs text-slate-500 font-medium">Trámite puntual</div>
+              <div class="text-base font-bold text-slate-900 mt-0.5">7 Días</div>
+              <div class="text-sm font-bold text-sky-600 mt-1">$9.99 <span class="text-xs font-normal text-slate-400">inc. IVA</span></div>
+            </div>
+            <div onclick="selectPlan(this, '30 Días', '$11.49')" class="plan-card cursor-pointer rounded-xl bg-white border border-slate-200 p-3.5 hover:border-sky-400 transition">
+              <div class="text-xs text-slate-500 font-medium">Corto plazo</div>
+              <div class="text-base font-bold text-slate-900 mt-0.5">30 Días</div>
+              <div class="text-sm font-bold text-sky-600 mt-1">$11.49 <span class="text-xs font-normal text-slate-400">inc. IVA</span></div>
+            </div>
+            <div onclick="selectPlan(this, '1 Año', '$13.99')" class="plan-card cursor-pointer rounded-xl bg-sky-50/60 border-2 border-sky-600 p-3.5 relative shadow-sm">
+              <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-xs font-bold bg-sky-600 text-white">MÁS POPULAR</span>
+              <div class="text-xs text-sky-700 font-medium">Facturación / SRI</div>
+              <div class="text-base font-bold text-slate-900 mt-0.5">1 Año</div>
+              <div class="text-sm font-bold text-sky-700 mt-1">$13.99 <span class="text-xs font-normal text-slate-500">inc. IVA</span></div>
+            </div>
+            <div onclick="selectPlan(this, '2 Años', '$19.99')" class="plan-card cursor-pointer rounded-xl bg-white border border-slate-200 p-3.5 hover:border-sky-400 transition">
+              <div class="text-xs text-slate-500 font-medium">Ahorro continuo</div>
+              <div class="text-base font-bold text-slate-900 mt-0.5">2 Años</div>
+              <div class="text-sm font-bold text-sky-600 mt-1">$19.99 <span class="text-xs font-normal text-slate-400">inc. IVA</span></div>
+            </div>
+            <div onclick="selectPlan(this, '3 Años', '$26.99')" class="plan-card cursor-pointer rounded-xl bg-white border border-slate-200 p-3.5 hover:border-sky-400 transition">
+              <div class="text-xs text-slate-500 font-medium">Profesionales</div>
+              <div class="text-base font-bold text-slate-900 mt-0.5">3 Años</div>
+              <div class="text-sm font-bold text-sky-600 mt-1">$26.99 <span class="text-xs font-normal text-slate-400">inc. IVA</span></div>
+            </div>
+            <div onclick="selectPlan(this, '4 Años', '$32.99')" class="plan-card cursor-pointer rounded-xl bg-white border border-slate-200 p-3.5 hover:border-sky-400 transition">
+              <div class="text-xs text-slate-500 font-medium">Empresarial</div>
+              <div class="text-base font-bold text-slate-900 mt-0.5">4 Años</div>
+              <div class="text-sm font-bold text-sky-600 mt-1">$32.99 <span class="text-xs font-normal text-slate-400">inc. IVA</span></div>
+            </div>
+            <div onclick="selectPlan(this, '5 Años', '$37.99')" class="plan-card cursor-pointer rounded-xl bg-white border border-slate-200 p-3.5 hover:border-sky-400 transition col-span-2 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-emerald-600 font-semibold">Máxima duración permitida</div>
+                <div class="text-base font-bold text-slate-900 mt-0.5">5 Años</div>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-bold text-sky-600">$37.99</div>
+                <div class="text-xs text-slate-400">inc. IVA</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Modalidad de Solicitud</div>
+                <p class="text-xs text-slate-500">Integración nativa con Flujo Simplificado FirmaSeguraEC</p>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold">Titular: Persona Natural</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="rounded-xl border-2 border-sky-600 bg-sky-50/40 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-sky-600 text-white text-xs font-bold">RECOMENDADO · EXPRESS</span>
+                  <span class="text-xs font-semibold text-emerald-700">⚡ ~3 minutos</span>
+                </div>
+                <h3 class="text-base font-bold text-slate-900">Flujo Simplificado (Biométrico)</h3>
+                <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700">
+                  <li>✓ <strong>Sin subir fotos</strong> de cédula (anverso/reverso) ni selfie</li>
+                  <li>✓ <strong>Sin adjuntar PDF de RUC</strong> para facturación SRI</li>
+                  <li>✓ <strong>Sin videos adicionales</strong> para mayores de 65 años</li>
+                  <li>✓ Entrega inmediata 24/7 tras validación facial</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 opacity-80">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-700 text-xs font-semibold">TRADICIONAL</span>
+                  <span class="text-xs text-slate-500">Casos especiales / Rep. Legal</span>
+                </div>
+                <h3 class="text-base font-bold text-slate-800">Formulario Completo</h3>
+                <ul class="mt-2.5 space-y-1.5 text-xs text-slate-500">
+                  <li>• Requiere carga de fotos de cédula, selfie y PDF de RUC</li>
+                  <li>• Confirmación por SMS OTP y revisión manual</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button onclick="goToStep(2)" class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
+                Continuar al Paso 2 (Datos Mínimos) →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PASO 2: DATOS MÍNIMOS ==================== -->
+        <section id="step-2" class="hidden space-y-5 max-w-4xl mx-auto">
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+              <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-base font-bold text-slate-900">Ingrese únicamente sus datos básicos</h2>
+                <p class="text-xs text-slate-500">Validación automática en línea — Cero carga de documentos o imágenes</p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Número de Cédula *</label>
+                  <input id="inpCedula" type="text" value="1724589310" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1 flex justify-between">
+                    <span>Código Dactilar *</span>
+                    <span class="text-sky-600 font-normal">Ej: E4332I4122</span>
+                  </label>
+                  <input type="text" value="E4332I4122" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-semibold text-slate-900 focus:outline-none focus:border-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Celular (WhatsApp) *</label>
+                  <input type="text" value="0998451230" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Correo Electrónico *</label>
+                  <input id="inpEmail" type="email" value="cliente.demo@593firmas.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha de Nacimiento *</label>
+                  <input type="text" value="14/08/1992" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Ciudad *</label>
+                  <input type="text" value="Quito - Pichincha" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500" />
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-slate-900">¿Usará su firma para Facturación Electrónica (SRI)?</div>
+                  <div class="text-xs text-emerald-800 mt-0.5">✓ Vinculación automática de RUC sin subir PDF del SRI.</div>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold">
+                  <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border-2 border-emerald-600 text-emerald-800 cursor-pointer">
+                    <input type="radio" name="ruc_opt" checked class="accent-emerald-600" /> Sí, con RUC
+                  </label>
+                  <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 cursor-pointer">
+                    <input type="radio" name="ruc_opt" /> No
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <h3 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">Resumen del Pedido</h3>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-500">Formato</span>
+                  <span class="font-semibold text-slate-900">Archivo (.p12)</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-500">Flujo</span>
+                  <span class="font-semibold text-sky-700">Simplificado Express</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-500">Vigencia</span>
+                  <span id="summaryPlan" class="font-semibold text-slate-900">1 Año</span>
+                </div>
+                <div class="border-t border-dashed border-slate-200 pt-3 flex justify-between items-baseline">
+                  <span class="text-xs font-bold text-slate-800">Total (IVA incl.)</span>
+                  <span id="summaryPrice" class="text-lg font-extrabold text-sky-700">$13.99</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <button onclick="goToStep(3)" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
+                  Generar Orden QR Deuna →
+                </button>
+                <button onclick="goToStep(1)" class="w-full py-1.5 text-xs text-slate-500 hover:text-slate-700">
+                  ← Cambiar vigencia
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PASO 3: PAGO AUTOMÁTICO DEUNA ==================== -->
+        <section id="step-3" class="hidden max-w-2xl mx-auto">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div class="text-center space-y-1">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold">Pago Automatizado en Tiempo Real</span>
+              <h2 class="text-lg font-bold text-slate-900">Escanea el QR o ingresa el código único en Deuna</h2>
+              <p class="text-xs text-slate-500">Sin enviar capturas por WhatsApp: al pagar pasarás automáticamente a tu validación biométrica.</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+                <div class="text-xs text-slate-500">Monto</div>
+                <div id="deunaPrice" class="text-lg font-extrabold text-sky-700 mt-0.5">$13.99</div>
+                <div id="deunaPlan" class="text-xs text-slate-400">Firma 1 Año</div>
+              </div>
+              <div class="rounded-xl border border-purple-200 bg-purple-50/50 p-3 text-center">
+                <div class="text-xs text-purple-700 font-semibold">CÓDIGO ÚNICO</div>
+                <div class="text-lg font-mono font-extrabold text-purple-900 mt-0.5 flex items-center justify-center gap-1.5">
+                  <span>482915</span>
+                  <button onclick="copyDeunaCode(this)" class="text-xs px-1.5 py-0.5 rounded bg-purple-200/80 text-purple-800 hover:bg-purple-300">Copiar</button>
+                </div>
+                <div class="text-xs text-purple-600">App Deuna</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+                <div class="text-xs text-slate-500">EXPIRA EN</div>
+                <div id="countdownTimer" class="text-lg font-mono font-extrabold text-slate-800 mt-0.5">02:58</div>
+                <div class="text-xs text-emerald-600 font-medium">Escuchando pago...</div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5 items-center">
+              <div class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-purple-200 bg-white">
+                <div class="relative w-40 h-40 bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-center">
+                  <svg viewBox="0 0 120 120" class="w-full h-full text-slate-900" fill="currentColor">
+                    <rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="17" y="17" width="14" height="14" rx="2"/>
+                    <rect x="80" y="8" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="89" y="17" width="14" height="14" rx="2"/>
+                    <rect x="8" y="80" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="17" y="89" width="14" height="14" rx="2"/>
+                    <rect x="48" y="10" width="6" height="6"/><rect x="60" y="10" width="6" height="12"/><rect x="48" y="24" width="12" height="6"/>
+                    <rect x="10" y="48" width="12" height="6"/><rect x="28" y="48" width="6" height="12"/><rect x="14" y="62" width="16" height="6"/>
+                    <rect x="82" y="48" width="6" height="12"/><rect x="94" y="52" width="16" height="6"/><rect x="84" y="68" width="12" height="6"/>
+                    <rect x="48" y="82" width="12" height="6"/><rect x="66" y="80" width="6" height="16"/><rect x="80" y="84" width="14" height="6"/>
+                    <rect x="98" y="82" width="12" height="12"/><rect x="52" y="96" width="8" height="14"/><rect x="78" y="98" width="16" height="12"/>
+                  </svg>
+                  <div class="absolute w-10 h-10 rounded-xl bg-purple-700 text-white font-extrabold text-sm flex items-center justify-center shadow-md border-2 border-white">
+                    d!
+                  </div>
+                </div>
+                <span class="text-xs text-slate-500 mt-2">Deuna · Banco Pichincha</span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="space-y-2 text-xs text-slate-700">
+                  <div class="flex gap-2"><span class="font-bold text-sky-600">1.</span> Abre tu app <strong>Deuna</strong>.</div>
+                  <div class="flex gap-2"><span class="font-bold text-sky-600">2.</span> Escanea el QR o ingresa el código <strong>482915</strong>.</div>
+                  <div class="flex gap-2"><span class="font-bold text-sky-600">3.</span> Confirma el pago y el sistema activará tu biometría automáticamente.</div>
+                </div>
+                <button onclick="simulatePaymentSuccess()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+                  ▶ Simular Pago Confirmado en Deuna
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PASO 4: BIOMETRÍA + CLAVE + DESCARGA .P12 ==================== -->
+        <section id="step-4" class="hidden max-w-4xl mx-auto space-y-5">
+          <!-- Subvista A: Biometría -->
+          <div id="bioStage" class="grid sm:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                  ✓ Pago Conciliado · Link Biométrico Activado sin Espera
+                </span>
+                <h2 class="text-lg font-bold text-slate-900">Validación Biométrica en Vivo</h2>
+                <p class="text-xs text-slate-600">El cliente valida su rostro directamente sin esperar que un asesor le envíe el link manualmente.</p>
+                <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+                  <strong>⚠️ Aviso de Fotosensibilidad:</strong> Se proyectarán breves destellos de luz para validar prueba de vida (*face liveness*).
+                </div>
+                <ul class="text-xs text-slate-700 space-y-1.5">
+                  <li>• Ubícate en un lugar iluminado</li>
+                  <li>• Retira lentes o gorras y mira al centro del óvalo</li>
+                </ul>
+              </div>
+              <button onclick="simulateBiometricSuccess()" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow transition">
+                ▶ Simular Reconocimiento Facial Exitoso
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col items-center justify-center">
+              <span class="px-3.5 py-1 rounded-full bg-slate-900 text-white text-xs font-bold mb-4">Mantén el rostro dentro del óvalo</span>
+              <div class="bio-oval w-44 h-56 rounded-full p-1.5 bg-gradient-to-tr from-sky-500 via-cyan-300 to-blue-600 flex items-center justify-center">
+                <div class="w-full h-full rounded-full bg-slate-100 flex items-center justify-center relative overflow-hidden">
+                  <svg viewBox="0 0 100 120" class="w-28 h-36 text-slate-300" fill="currentColor">
+                    <circle cx="50" cy="42" r="22" />
+                    <path d="M16 112 C16 78, 84 78, 84 112 Z" />
+                  </svg>
+                  <div class="scan-bar absolute inset-x-3 h-0.5 bg-sky-500 shadow"></div>
+                </div>
+              </div>
+              <span class="text-xs text-emerald-600 font-semibold mt-4">● Cámara activa (Simulación Demo)</span>
+            </div>
+          </div>
+
+          <!-- Subvista B: Creación de Contraseña y Descarga .p12 -->
+          <div id="downloadStage" class="hidden grid md:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+              <div>
+                <span class="text-xs font-bold text-emerald-600 uppercase">✓ Identidad Verificada</span>
+                <h3 class="text-base font-bold text-slate-900">Crea la contraseña de tu Firma (.p12)</h3>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Contraseña</label>
+                  <input type="password" value="Firma593Segura2026" class="w-full px-3 py-2 rounded-lg border border-emerald-400 bg-emerald-50/20 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Confirmar contraseña</label>
+                  <input type="password" value="Firma593Segura2026" class="w-full px-3 py-2 rounded-lg border border-emerald-400 bg-emerald-50/20 text-xs font-bold" />
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1 text-emerald-700 font-medium">
+                <div>✓ 8 a 20 caracteres, mayúscula, minúscula y número</div>
+                <div class="text-slate-500 pt-1">🔒 Encriptación bancaria activa</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border-2 border-emerald-500 p-5 flex flex-col justify-between space-y-4 shadow-sm">
+              <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg">✓</div>
+                  <div>
+                    <h3 class="text-base font-bold text-slate-900">¡Tu Firma Electrónica está Lista!</h3>
+                    <p class="text-xs text-emerald-700 font-medium">Emitida en menos de 3 minutos</p>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5 text-xs">
+                  <div class="flex justify-between"><span class="text-slate-500">SERIAL</span><span class="font-mono font-bold">F98FCCE1D611F25286E</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">ESTADO RUC</span><span class="font-semibold text-emerald-700">HABILITADA SRI</span></div>
+                  <div class="flex justify-between"><span class="text-slate-500">COPIA ENVIADA A</span><span id="finalEmail" class="font-semibold">cliente.demo@593firmas.com</span></div>
+                </div>
+              </div>
+              <button onclick="alert('Demo: Aquí el cliente descarga inmediatamente su archivo certificado .p12 y recibe copia junto con el contrato en su correo.')" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow transition">
+                ⬇ Descargar Certificado (.p12) Ahora
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VISTA GERENCIA / ADMIN WEBHOOKS ==================== -->
+        <section id="adminView" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Backoffice en Tiempo Real · 593 Firmas</h2>
+              <p class="text-xs text-slate-500">Control automático de recaudación Deuna, Webhooks FirmaSeguraEC y alertas de abandono</p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">● Webhooks Activos 24/7</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="text-xs text-slate-500">Emitidas Hoy (Express)</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-0.5">48 firmas</div>
+              <div class="text-xs text-emerald-600 font-semibold">0 horas de carga operativa</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="text-xs text-slate-500">Tiempo Medio de Emisión</div>
+              <div class="text-xl font-extrabold text-sky-700 mt-0.5">2m 40s</div>
+              <div class="text-xs text-slate-400">De pago a descarga .p12</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="text-xs text-slate-500">Ventas Deuna Conciliadas</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-0.5">$742.52</div>
+              <div class="text-xs text-purple-600 font-semibold">100% automático</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="text-xs text-slate-500">Pendientes de Biometría</div>
+              <div class="text-xl font-extrabold text-amber-600 mt-0.5">2 clientes</div>
+              <div class="text-xs text-slate-500">Recordatorio WhatsApp enviado</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                  <th class="py-2.5 px-4 font-semibold">Hora</th>
+                  <th class="py-2.5 px-4 font-semibold">Cliente / Cédula</th>
+                  <th class="py-2.5 px-4 font-semibold">Vigencia / PVP</th>
+                  <th class="py-2.5 px-4 font-semibold">Pago Deuna</th>
+                  <th class="py-2.5 px-4 font-semibold">Estado Webhook API</th>
+                  <th class="py-2.5 px-4 font-semibold text-right">Gestión</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-slate-500">10:42</td>
+                  <td class="py-2.5 px-4 font-semibold text-slate-900">1724589310 · M. Andrade</td>
+                  <td class="py-2.5 px-4">1 Año ($13.99)</td>
+                  <td class="py-2.5 px-4 text-emerald-700 font-semibold">✓ #482915</td>
+                  <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">Certificado .p12 Emitido</span></td>
+                  <td class="py-2.5 px-4 text-right text-sky-600 font-semibold">Factura SRI Emitida</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-slate-500">10:39</td>
+                  <td class="py-2.5 px-4 font-semibold text-slate-900">0918442105 · C. Zambrano</td>
+                  <td class="py-2.5 px-4">2 Años ($19.99)</td>
+                  <td class="py-2.5 px-4 text-emerald-700 font-semibold">✓ #482890</td>
+                  <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 font-bold">En Biometría Facial</span></td>
+                  <td class="py-2.5 px-4 text-right text-sky-600 font-semibold">Reenviar Link WA · Anular</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer con llamada a la acción directa a Alexis Vega -->
+      <footer class="bg-white border-t border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="text-slate-600">
+          Arquitectura e Integración propuesta por <strong>Ing. Alexis Vega</strong> · Soluciones de Software, IA &amp; APIs
+        </div>
+        <a href="mailto:alexis.20dev@gmail.com?subject=Reuni%C3%B3n%20Demo%20Emisi%C3%B3n%20Express%20-%20593%20Firmas&body=Hola%20Ing.%20Alexis%20Vega,%20revisamos%20la%20demo%20de%20Emisi%C3%B3n%20Express%20para%20593%20Firmas%20y%20nos%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n." class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm transition inline-flex items-center gap-1.5">
+          <span>✉️ Agendar Reunión · alexis.20dev@gmail.com</span>
+        </a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    let selectedPlan = '1 Año';
+    let selectedPrice = '$13.99';
+    let timerInterval = null;
+
+    function switchMode(mode) {
+      const isClient = mode === 'client';
+      document.getElementById('clientStepper').classList.toggle('hidden', !isClient);
+      document.getElementById('adminView').classList.toggle('hidden', isClient);
+      if (isClient) {
+        goToStep(1);
+      } else {
+        for (let i = 1; i <= 4; i++) document.getElementById('step-' + i).classList.add('hidden');
+      }
+      document.getElementById('modeClientBtn').className = isClient
+        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-sky-500 text-white transition'
+        : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+      document.getElementById('modeAdminBtn').className = !isClient
+        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-sky-500 text-white transition'
+        : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+    }
+
+    function goToStep(step) {
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('clientStepper').classList.remove('hidden');
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('step-' + i).classList.toggle('hidden', i !== step);
+        const st = document.getElementById('st-' + i);
+        const badge = st.querySelector('span');
+        if (i < step) {
+          st.className = 'flex items-center gap-2 text-emerald-700';
+          badge.className = 'w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center';
+          badge.textContent = '✓';
+        } else if (i === step) {
+          st.className = 'flex items-center gap-2 text-sky-700';
+          badge.className = 'w-6 h-6 rounded-full bg-sky-600 text-white flex items-center justify-center';
+          badge.textContent = i;
+        } else {
+          st.className = 'flex items-center gap-2 text-slate-400';
+          badge.className = 'w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center';
+          badge.textContent = i;
+        }
+      }
+      if (step === 3) startCountdown();
+      if (step === 4) {
+        document.getElementById('bioStage').classList.remove('hidden');
+        document.getElementById('downloadStage').classList.add('hidden');
+      }
+    }
+
+    function selectPlan(el, plan, price) {
+      selectedPlan = plan;
+      selectedPrice = price;
+      document.querySelectorAll('.plan-card').forEach(c => {
+        c.classList.remove('border-2', 'border-sky-600', 'bg-sky-50/60', 'shadow-sm');
+        c.classList.add('border', 'border-slate-200', 'bg-white');
+      });
+      el.classList.remove('border', 'border-slate-200', 'bg-white');
+      el.classList.add('border-2', 'border-sky-600', 'bg-sky-50/60', 'shadow-sm');
+      document.getElementById('summaryPlan').textContent = plan;
+      document.getElementById('summaryPrice').textContent = price;
+      document.getElementById('deunaPlan').textContent = 'Firma ' + plan;
+      document.getElementById('deunaPrice').textContent = price;
+    }
+
+    function startCountdown() {
+      clearInterval(timerInterval);
+      let seconds = 178;
+      const el = document.getElementById('countdownTimer');
+      timerInterval = setInterval(() => {
+        if (seconds <= 0) { clearInterval(timerInterval); return; }
+        seconds--;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        el.textContent = m + ':' + s;
+      }, 1000);
+    }
+
+    function copyDeunaCode(btn) {
+      navigator.clipboard?.writeText('482915');
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar', 1500);
+    }
+
+    function simulatePaymentSuccess() {
+      const main = document.getElementById('mainContent');
+      const loader = document.getElementById('loadingOverlay');
+      document.getElementById('loadingTitle').textContent = '¡Pago Deuna Confirmado! Conciliando transacción...';
+      document.getElementById('loadingSub').textContent = 'Registrando solicitud JWT en API FirmaSeguraEC (Flujo Simplificado)...';
+      main.classList.add('hidden');
+      loader.classList.remove('hidden');
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        main.classList.remove('hidden');
+        goToStep(4);
+      }, 1300);
+    }
+
+    function simulateBiometricSuccess() {
+      const main = document.getElementById('mainContent');
+      const loader = document.getElementById('loadingOverlay');
+      document.getElementById('loadingTitle').textContent = 'Prueba de vida verificada con éxito...';
+      document.getElementById('loadingSub').textContent = 'Habilitando creación de clave y descarga inmediata del archivo .p12';
+      main.classList.add('hidden');
+      loader.classList.remove('hidden');
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        main.classList.remove('hidden');
+        document.getElementById('finalEmail').textContent = document.getElementById('inpEmail').value || 'cliente@correo.com';
+        document.getElementById('bioStage').classList.add('hidden');
+        document.getElementById('downloadStage').classList.remove('hidden');
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

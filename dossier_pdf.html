@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Propuesta Ejecutiva - Emisión Express 593 Firmas</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; color: #0f172a; font-size: 10.5pt; line-height: 1.45; background: #fff; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0284c7; padding-bottom: 12px; margin-bottom: 16px; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 8.5pt; padding: 3px 9px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.4px; }
+    h1 { font-size: 17pt; margin: 6px 0 2px 0; color: #0f172a; }
+    h2 { font-size: 12pt; color: #0369a1; margin: 14px 0 6px 0; border-left: 4px solid #0284c7; padding-left: 8px; }
+    p { margin: 5px 0; color: #334155; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 13px; background: #f8fafc; }
+    .card-problem { border-color: #fecaca; background: #fff1f2; }
+    .card-solution { border-color: #bae6fd; background: #f0f9ff; }
+    .card h3 { margin: 0 0 6px 0; font-size: 10.5pt; }
+    ul { margin: 5px 0; padding-left: 17px; }
+    li { margin-bottom: 4px; color: #1e293b; font-size: 9.8pt; }
+    .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .step { border: 1px solid #bae6fd; background: #fff; border-radius: 8px; padding: 9px; text-align: center; }
+    .step-num { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 700; font-size: 9pt; margin-bottom: 4px; }
+    .step-title { font-weight: 700; font-size: 9.2pt; color: #0f172a; }
+    .step-desc { font-size: 8.3pt; color: #475569; margin-top: 3px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 9.3pt; }
+    th { background: #0f172a; color: #fff; text-align: left; padding: 7px 9px; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 6.5px 9px; color: #1e293b; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .footer-cta { margin-top: 16px; background: #0f172a; color: #fff; border-radius: 10px; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-cta strong { color: #38bdf8; }
+    .print-bar { background: #0284c7; color: #fff; padding: 10px 16px; border-radius: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .print-btn { background: #fff; color: #0284c7; border: none; font-weight: 700; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+    @media print {
+      .no-print { display: none !important; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar no-print">
+    <span>📄 <strong>Vista previa del PDF Ejecutivo (1 página A4):</strong> Haz clic en el botón y elige "Guardar como PDF".</span>
+    <button class="print-btn" onclick="window.print()">🖨️ Descargar / Guardar como PDF</button>
+  </div>
+
+  <div class="header">
+    <div>
+      <span class="badge">Propuesta Técnica &amp; Comercial B2B</span>
+      <h1>Portal de Emisión Express 24/7 para 593 Firmas</h1>
+      <p style="margin:0; font-size:9.5pt; color:#64748b;">Integración Oficial API Flujo Simplificado (FirmaSeguraEC) + Conciliación Instantánea Deuna</p>
+    </div>
+    <div style="text-align:right; font-size:9pt; color:#334155;">
+      <strong style="font-size:10.5pt; color:#0f172a;">Ing. Alexis Vega</strong><br/>
+      Ingeniería de Software, IA &amp; APIs<br/>
+      alexis.20dev@gmail.com
+    </div>
+  </div>
+
+  <h2>1. Diagnóstico Actual vs. Solución Propuesta</h2>
+  <p>Tras auditar el flujo de compra actual en <strong>593firmas.com</strong> frente a los estándares automatizados del mercado ecuatoriano, identificamos cómo multiplicar su tasa de conversión eliminando la carga operativa manual:</p>
+
+  <div class="grid-2">
+    <div class="card card-problem">
+      <h3 style="color:#be123c;">❌ Cuello de Botella Actual (593firmas.com)</h3>
+      <ul>
+        <li>El cliente de Persona Natural debe fotografiar y subir <strong>ambos lados de su cédula</strong> y una <strong>selfie con el documento</strong>.</li>
+        <li>Obliga a descargar y adjuntar el <strong>PDF del RUC activo</strong> para facturación electrónica.</li>
+        <li>Dependencia de revisión humana de pagos y envío manual de enlaces desde el portal de aliados.</li>
+        <li>Alta fuga de clientes urgentes fuera de horario laboral o fines de semana.</li>
+      </ul>
+    </div>
+    <div class="card card-solution">
+      <h3 style="color:#0369a1;">✅ Nuevo Canal Emisión Express 24/7 (Propuesto)</h3>
+      <ul>
+        <li><strong>Cero subida de archivos:</strong> Solo Cédula, Código Dactilar, Fecha de Nacimiento, Celular y Correo.</li>
+        <li><strong>Sin PDF de RUC ni videos (+65):</strong> Validación automática con un solo clic para facturación SRI.</li>
+        <li><strong>Cobro QR Deuna automatizado:</strong> Conciliación en tiempo real de sus tarifas PVP ($9.99 a $37.99) sin validar capturas.</li>
+        <li><strong>Redirección instantánea a Biometría y descarga .p12</strong> en menos de 3 minutos, 24/7 sin asesores conectados.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>2. Experiencia del Cliente en 4 Pasos (&lt; 3 Minutos)</h2>
+  <div class="flow-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Elige Vigencia</div>
+      <div class="step-desc">Selecciona de 7 días ($9.99) a 5 años ($37.99) bajo marca 593 Firmas.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Datos Mínimos</div>
+      <div class="step-desc">Ingresa Cédula y Código Dactilar sin adjuntar imágenes ni PDFs.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Pago QR Deuna</div>
+      <div class="step-desc">Escanea QR o código único; su servidor concilia el pago al instante.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Biometría y .P12</div>
+      <div class="step-desc">Redirección automática al óvalo facial, clave y descarga directa del .p12.</div>
+    </div>
+  </div>
+
+  <h2>3. Alcance Técnico de la Integración</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Módulo</th>
+        <th>Detalle de Ingeniería e Integración</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend Web Marca Propia</strong></td>
+        <td>Interfaz ultrarrápida responsive (móvil y escritorio) adaptada a la identidad y precios PVP de <strong>593 Firmas</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Pasarela Automática Deuna</strong></td>
+        <td>Generación dinámica de QR + código numérico de 6 dígitos y validación automática de pago confirmado en servidor.</td>
+      </tr>
+      <tr>
+        <td><strong>API FirmaSeguraEC (JWT)</strong></td>
+        <td>Consumo completo del Flujo Simplificado: registro automático (<code>POST</code>), consulta (<code>GET</code>), anulación previa (<code>PUT</code>) y <strong>Webhooks</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Backoffice &amp; Alertas</strong></td>
+        <td>Panel administrativo con historial de pagos, estados en vivo y reenvío automático de link biométrico por correo/WhatsApp.</td>
+      </tr>
+      <tr>
+        <td><strong>Tiempo Estimado</strong></td>
+        <td><strong>2 a 3 semanas</strong> llave en mano (pruebas en entorno <code>dev</code> y despliegue en producción), con inversión altamente competitiva.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-cta">
+    <div style="font-size:9.5pt;">
+      <strong>¿Listos para ver el prototipo funcionando en vivo?</strong><br/>
+      Agendemos una breve videollamada ejecutiva de <strong>15 minutos</strong> para recorrer la demo interactiva y presentar costos.
+    </div>
+    <div style="text-align:right; font-size:9.5pt; white-space:nowrap;">
+      <strong>✉️ Contacto Directo</strong><br/>
+      alexis.20dev@gmail.com
+    </div>
+  </div>
+
+</body>
+</html>
